@@ -1,0 +1,9 @@
+{
+  "name": "pyrimid-paid-mcp-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs"
+  }
+}

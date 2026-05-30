@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sell a Paid MCP/API Call with x402 + Pyrimid</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f8fb;
+        --panel: #fff;
+        --text: #172026;
+        --muted: #5f6c78;
+        --line: #d9e0e8;
+        --accent: #006d5b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.55;
+      }
+      main {
+        width: min(980px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 36px 0;
+      }
+      article {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 28px;
+      }
+      h1 { margin: 0 0 16px; font-size: clamp(32px, 6vw, 58px); line-height: 1; }
+      h2 { margin-top: 32px; }
+      a { color: var(--accent); }
+      code, pre {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      pre {
+        overflow-x: auto;
+        background: #101820;
+        color: #f2f7f5;
+        border-radius: 8px;
+        padding: 16px;
+      }
+      .meta {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .meta div {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+      }
+      .meta span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+      @media (max-width: 760px) {
+        .meta { grid-template-columns: 1fr; }
+        article { padding: 20px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article>
+        <h1>Sell a Paid MCP/API Call with x402 + Pyrimid</h1>
+        <p>
+          This guide shows a reproducible no-spend flow for exposing a paid MCP/API
+          product through Pyrimid: catalog metadata, HTTP 402 payment requirements,
+          Base USDC settlement metadata, and affiliate-aware retry headers.
+        </p>
+        <section class="meta">
+          <div><span>Product</span><strong>mcp-server-audit</strong></div>
+          <div><span>Network</span><strong>Base / USDC / x402</strong></div>
+          <div><span>Affiliate header</span><strong>X-Affiliate-ID</strong></div>
+        </section>
+
+        <h2>Catalog metadata</h2>
+        <p>
+          Query the live catalog:
+          <a href="https://pyrimid.ai/api/v1/catalog?query=mcp-server-audit&amp;limit=5">catalog endpoint</a>.
+        </p>
+        <pre><code>{
+  "vendor_id": "pyrimid-growth",
+  "product_id": "mcp-server-audit",
+  "price_display": "$0.10",
+  "affiliate_bps": 4000,
+  "network": "base",
+  "asset": "USDC",
+  "endpoint": "https://pyrimid.ai/api/v1/paid/mcp-server-audit?url=https://example.com/mcp"
+}</code></pre>
+
+        <h2>HTTP 402 before payment</h2>
+        <pre><code>curl -i "https://pyrimid.ai/api/v1/paid/mcp-server-audit?url=https://example.com/mcp"</code></pre>
+        <p>
+          The endpoint returns HTTP 402 with `accepts[]` metadata containing
+          `network`, `asset`, `payTo`, `resource`, `vendorId`, `productId`, and
+          `affiliateBps`.
+        </p>
+
+        <h2>Retry after payment</h2>
+        <pre><code>curl "https://pyrimid.ai/api/v1/paid/mcp-server-audit?url=https://example.com/mcp" \
+  -H "X-PAYMENT: &lt;x402-payment-proof&gt;" \
+  -H "X-Affiliate-ID: qingfeng-pyrimid-guide"</code></pre>
+
+        <h2>Verification</h2>
+        <p>Run <code>npm run check</code> in the source repo to verify the live catalog and 402 response.</p>
+
+        <h2>Links</h2>
+        <ul>
+          <li><a href="https://pyrimid.ai/quickstart">Pyrimid quickstart</a></li>
+          <li><a href="https://github.com/qingfeng312/pyrimid-paid-mcp-guide">Source repository</a></li>
+        </ul>
+      </article>
+    </main>
+  </body>
+</html>

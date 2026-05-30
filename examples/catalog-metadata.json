@@ -1,0 +1,16 @@
+{
+  "vendor_id": "pyrimid-growth",
+  "vendor_name": "Pyrimid Growth",
+  "product_id": "mcp-server-audit",
+  "description": "Paid MCP monetization audit: tells an MCP server how to add paid tools, x402 pricing, and affiliate routing.",
+  "category": "devtools",
+  "tags": ["mcp", "audit", "monetization", "paid-tools", "x402", "developer-tools"],
+  "price_usdc": 100000,
+  "price_display": "$0.10",
+  "affiliate_bps": 4000,
+  "endpoint": "https://pyrimid.ai/api/v1/paid/mcp-server-audit?url=https://example.com/mcp",
+  "method": "GET",
+  "network": "base",
+  "asset": "USDC",
+  "source": "pyrimid-seed"
+}

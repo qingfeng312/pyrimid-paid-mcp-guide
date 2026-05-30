@@ -1,0 +1,23 @@
+{
+  "error": "payment_required",
+  "message": "Pay $0.10 USDC on Base through Pyrimid, then retry with X-PAYMENT or X-PAYMENT-TX.",
+  "accepts": [
+    {
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "base",
+      "asset": "USDC",
+      "maxAmountRequired": "0.10",
+      "payTo": "0xc949AEa380D7b7984806143ddbfE519B03ABd68B",
+      "resource": "https://pyrimid.ai/api/v1/paid/mcp-server-audit?url=https%3A%2F%2Fexample.com%2Fmcp",
+      "description": "Paid MCP monetization audit: tells an MCP server how to add paid tools, x402 pricing, and affiliate routing.",
+      "mimeType": "application/json",
+      "vendorId": "pyrimid-growth",
+      "productId": "mcp-server-audit",
+      "affiliateBps": 4000,
+      "protocol": "pyrimid"
+    }
+  ],
+  "docs": "https://pyrimid.ai/quickstart",
+  "catalog": "https://pyrimid.ai/api/v1/catalog?source=pyrimid-seed"
+}
